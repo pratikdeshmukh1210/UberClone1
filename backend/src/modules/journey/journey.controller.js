@@ -1,4 +1,4 @@
-import { journeyService } from "./journey.service.js ";
+import { journeyService } from "./journey.service.js";
 
  export const createJourney = async(req,res) =>{
     try {
