@@ -2,20 +2,24 @@ import axios from "axios" ;
 import { store } from "../store/store";
 import { logout } from "../modules/auth/AuthSlice";
 
+const PRODUCTION_BACKEND_URL = "https://uberclone1-aalq.onrender.com";
+
 export const getBackendUrl = () => {
   const envUrl = import.meta.env.VITE_BACKEND_URL || import.meta.env.VITE_API_BASE_URL?.replace(/\/api\/?$/, "");
   
   if (envUrl) {
-    return envUrl.replace(/\/$/, "");
+    const cleanUrl = envUrl.replace(/\/$/, "");
+    if (cleanUrl === "https://uberclone1-9qzy.onrender.com") {
+      return PRODUCTION_BACKEND_URL;
+    }
+    return cleanUrl;
   }
   
   if (import.meta.env.DEV) {
     return "http://localhost:3000";
   }
   
-  throw new Error(
-    "FATAL CONFIGURATION ERROR: VITE_BACKEND_URL is not set! Please define VITE_BACKEND_URL in your production environment variables."
-  );
+  return PRODUCTION_BACKEND_URL;
 };
 
 const getApiBaseUrl = () => {
