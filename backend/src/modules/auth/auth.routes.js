@@ -29,9 +29,13 @@ router.get(
   "/google/callback",
   (req, res, next) => {
     const frontendUrl = getPrimaryFrontendUrl();
-    passport.authenticate("google", {
-      session: false,
-      failureRedirect: `${frontendUrl}/login?error=google_failed`
+    passport.authenticate("google", { session: false }, (err, data, info) => {
+      if (err || !data?.token) {
+        console.error("[Google Callback Error]", err?.message || info || "No user returned", err?.oauthError || "");
+        return res.redirect(`${frontendUrl}/login?error=google_failed`);
+      }
+      req.user = data;
+      next();
     })(req, res, next);
   },
   (req, res) => {
