@@ -45,7 +45,12 @@ const LoginPage = () => {
 
             navigate(targetRoute, { replace: true, state: fromObj?.state });
         } catch (error) {
-            alert(error.response?.data?.message || "Login failed");
+            const message =
+                error.response?.data?.message ||
+                (error.code === "ECONNABORTED"
+                    ? "Server took too long to respond (Render may be waking up). Please try again."
+                    : "Unable to reach server. Please check if the backend is running.");
+            alert(message);
         }
     };
 

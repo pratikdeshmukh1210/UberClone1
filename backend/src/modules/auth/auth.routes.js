@@ -16,11 +16,19 @@ router.get(
   passport.authenticate("google", { scope: ["profile", "email"] })
 );
 
+const getPrimaryFrontendUrl = () => {
+  const firstUrl = (env.FRONTEND_URL || "http://localhost:5173")
+    .split(",")
+    .map((url) => url.trim().replace(/\/$/, ""))
+    .find(Boolean);
+  return firstUrl || "http://localhost:5173";
+};
+
 /* GOOGLE CALLBACK */
 router.get(
   "/google/callback",
   (req, res, next) => {
-    const frontendUrl = (env.FRONTEND_URL || "http://localhost:5173").replace(/\/$/, "");
+    const frontendUrl = getPrimaryFrontendUrl();
     passport.authenticate("google", {
       session: false,
       failureRedirect: `${frontendUrl}/login?error=google_failed`
@@ -28,7 +36,7 @@ router.get(
   },
   (req, res) => {
     const token = req.user.token;
-    const frontendUrl = (env.FRONTEND_URL || "http://localhost:5173").replace(/\/$/, "");
+    const frontendUrl = getPrimaryFrontendUrl();
     res.redirect(`${frontendUrl}/auth/callback?token=${token}`);
   }
 );

@@ -42,7 +42,11 @@ const RegisterPage = () => {
                 setServerError("Registration succeeded but session could not be established. Please login.");
             }
         } catch (error) {
-            const message = error.response?.data?.message || "Something went wrong. Please try again.";
+            const message =
+                error.response?.data?.message ||
+                (error.code === "ECONNABORTED"
+                    ? "Server took too long to respond (Render may be waking up). Please try again."
+                    : "Unable to reach server. Please check if the backend is running.");
             setServerError(message);
         }
     };

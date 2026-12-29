@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { setToken, setUser } from "../AuthSlice";
+import { setToken, setUser, finishSessionRestoration, logout } from "../AuthSlice";
 import { getMe } from "../AuthApi";
 
 const GoogleCallbackPage = () => {

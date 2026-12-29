@@ -25,7 +25,8 @@ const getApiBaseUrl = () => {
 
 export const axiosInstance = axios.create({
     baseURL: getApiBaseUrl(),
-    withCredentials: true
+    withCredentials: true,
+    timeout: 65000
 });
 
 // Add interceptor to attach token to all requests
